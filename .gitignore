@@ -1,0 +1,10 @@
+binary
+*.log
+config.json
+
+# build artifacts
+alfannan
+agent
+bin/
+Alfannan/
+!Alfannan_Reports/

@@ -1,0 +1,37 @@
+============================================================
+TAMMAM v1.0 - Security Report
+Target: https://edufb.admin.cai.azhar-edu.org
+Generated: 2026-06-11T06:43:02Z
+Author: Ahmed Ayman | Team: Al-Wahsh-Lab
+============================================================
+Risk Score: 85/100 | Level: Critical
+Duration: 2m54s
+============================================================
+Open Ports: [21 53 80 110 135 139 143 443 445 465 993 995 3306 8443]
+
+Known CVEs:
+- IIS:
+    - CVE-1999-0233 (CVSS: 10.0) IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd files.
+    - CVE-1999-0253 (CVSS: 7.5) IIS 3.0 with the iis-fix hotfix installed allows remote intruders to read source code for ASP programs by using a %2e instead of a . (dot) in the URL.
+    - CVE-1999-0281 (CVSS: 5.0) Denial of service in IIS using long URLs.
+    - CVE-1999-0191 (CVSS: 6.4) IIS newdsn.exe CGI script allows remote users to overwrite files.
+    - CVE-1999-0278 (CVSS: 5.0) In IIS, remote attackers can obtain source code for ASP files by appending "::$DATA" to the URL.
+    - CVE-1999-0448 (CVSS: 5.0) IIS 4.0 and Apache log HTTP request methods, regardless of how long they are, allowing a remote attacker to hide the URL they really request.
+    - CVE-1999-0561 (CVSS: 10.0) IIS has the #exec function enabled for Server Side Include (SSI) files.
+    - CVE-1999-1376 (CVSS: 10.0) Buffer overflow in fpcount.exe in IIS 4.0 with FrontPage Server Extensions allows remote attackers to execute arbitrary commands.
+    - CVE-1999-1538 (CVSS: 2.1) When IIS 2 or 3 is upgraded to IIS 4, ism.dll is inadvertently left in /scripts/iisadmin, which does not restrict access to the local machine and allows an unauthorized user to gain access to sensitive server information, including the Administrator's password.
+    - CVE-1999-1544 (CVSS: 5.0) Buffer overflow in FTP server in Microsoft IIS 3.0 and 4.0 allows local and sometimes remote attackers to cause a denial of service via a long NLST (ls) command.
+    - CVE-1999-0449 (CVSS: 7.8) The ExAir sample site in IIS 4 allows remote attackers to cause a denial of service (CPU consumption) via a direct request to the (1) advsearch.asp, (2) query.asp, or (3) search.asp scripts.
+    - CVE-1999-0450 (CVSS: 7.5) In IIS, an attacker could determine a real path using a request for a non-existent URL that would be interpreted by Perl (perl.exe).
+    - CVE-1999-0348 (CVSS: 5.0) IIS ASP caching problem releases sensitive information when two virtual servers share the same physical directory.
+    - CVE-1999-0349 (CVSS: 7.5) A buffer overflow in the FTP list (ls) command in IIS allows remote attackers to conduct a denial of service and, in some cases, execute arbitrary commands.
+    - CVE-1999-0360 (CVSS: 7.2) MS Site Server 2.0 with IIS 4 can allow users to upload content, including ASP, to the target web site, thus allowing them to execute commands remotely.
+    - CVE-1999-0407 (CVSS: 10.0) By default, IIS 4.0 has a virtual directory /IISADMPWD which contains files that can be used as proxies for brute force password attacks, or to identify valid users on the system.
+    - CVE-1999-0412 (CVSS: 7.5) In IIS and other web servers, an attacker can attack commands as SYSTEM if the server is running as SYSTEM and loading an ISAPI extension.
+    - CVE-1999-1397 (CVSS: 7.5) Index Server 2.0 on IIS 4.0 stores physical path information in the ContentIndex\Catalogs subkey of the AllowedPaths registry key, whose permissions allows local and remote users to obtain the physical paths of directories that are being indexed.
+    - CVE-1999-0736 (CVSS: 5.0) The showcode.asp sample file in IIS and Site Server allows remote attackers to read arbitrary files.
+    - CVE-1999-0737 (CVSS: 5.0) The viewcode.asp sample file in IIS and Site Server allows remote attackers to read arbitrary files.
+
+============================================================
+Alfannan by Ahmed Ayman Fikry
++20 10 36795229 | Al-Wahsh-Lab | Palestine 🇵🇸

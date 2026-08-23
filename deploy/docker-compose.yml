@@ -1,0 +1,242 @@
+version: "3.9"
+
+x-common: &common
+  restart: unless-stopped
+  networks:
+    - alfannan
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  # ─── Core Application ───────────────────────────────────────
+  alfannan:
+    <<: *common
+    image: alfannan/enterprise:latest
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:8080"   # Web UI / Enterprise Dashboard
+      - "443:443"     # HTTPS API
+      - "50051:50051" # gRPC Plugin API
+      - "9000:9000"   # Distributed node communication
+      - "9090:9090"   # C2 HTTPS
+      - "9091:9091"   # C2 DNS
+      - "9092:9092"   # C2 WebSocket
+      - "9200:9200"   # Raft consensus
+    environment:
+      - ALFANNAN_MODE=enterprise
+      - DB_DRIVER=${DB_DRIVER:-postgres}
+      - DB_HOST=${DB_HOST:-postgres}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-alfannan}
+      - DB_PASSWORD=${DB_PASSWORD:-changeme}
+      - DB_NAME=${DB_NAME:-alfannan}
+      - ES_HOSTS=${ES_HOSTS:-http://elasticsearch:9200}
+      - REDIS_HOST=${REDIS_HOST:-redis}
+      - REDIS_PORT=${REDIS_PORT:-6379}
+      - JWT_SECRET=${JWT_SECRET:-change-this-secret-in-production}
+      - TLS_CERT=/etc/alfannan/certs/tls.crt
+      - TLS_KEY=/etc/alfannan/certs/tls.key
+      - SIEM_SPLUNK_HOST=${SIEM_SPLUNK_HOST:-}
+      - SIEM_ELASTICSEARCH_URL=${SIEM_ELASTICSEARCH_URL:-}
+      - SIEM_SYSLOG_HOST=${SIEM_SYSLOG_HOST:-}
+      - RUNTIME_MODE=${RUNTIME_MODE:-production}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - CLUSTER_NODES=${CLUSTER_NODES:-}
+      - NODE_ID=${NODE_ID:-controller-1}
+      - NODE_ROLE=${NODE_ROLE:-controller}
+    volumes:
+      - alfannan_data:/data
+      - alfannan_reports:/reports
+      - ./configs:/etc/alfannan:ro
+      - ../plugins:/opt/alfannan/plugins
+      - ../scripts:/opt/alfannan/scripts
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/v1/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # ─── Database ───────────────────────────────────────────────
+  postgres:
+    <<: *common
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: alfannan
+      POSTGRES_USER: alfannan
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alfannan"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ─── Cache / Message Queue ──────────────────────────────────
+  redis:
+    <<: *common
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ─── Search & Analytics ─────────────────────────────────────
+  elasticsearch:
+    <<: *common
+    image: elasticsearch:8.14.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+      - cluster.name=alfannan
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\\|\"status\":\"yellow\"'"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  kibana:
+    <<: *common
+    image: kibana:8.14.0
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # ─── Reverse Proxy ──────────────────────────────────────────
+  nginx:
+    <<: *common
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/alfannan.conf:ro
+      - alfannan_ssl:/etc/letsencrypt
+      - alfannan_ssl_data:/var/www/html
+    depends_on:
+      alfannan:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:80/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # ─── Monitoring ─────────────────────────────────────────────
+  prometheus:
+    <<: *common
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    depends_on:
+      alfannan:
+        condition: service_healthy
+
+  grafana:
+    <<: *common
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./configs/grafana-dashboard.json:/etc/grafana/provisioning/dashboards/alfannan.json
+    depends_on:
+      - prometheus
+
+  # ─── SIEM Forwarders ────────────────────────────────────────
+  logstash:
+    <<: *common
+    image: logstash:8.14.0
+    ports:
+      - "5044:5044"
+      - "5000:5000/udp"
+    volumes:
+      - ./configs/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # ─── Distributed Scanner Nodes ──────────────────────────────
+  alfannan-scanner-1:
+    <<: *common
+    image: alfannan/enterprise:latest
+    environment:
+      - ALFANNAN_MODE=enterprise
+      - NODE_ROLE=scanner
+      - NODE_ID=scanner-1
+      - CONTROLLER_URL=http://alfannan:9000
+      - DB_DRIVER=sqlite3
+    volumes:
+      - scanner1_data:/data
+    depends_on:
+      alfannan:
+        condition: service_healthy
+
+  alfannan-edge-1:
+    <<: *common
+    image: alfannan/enterprise:latest
+    environment:
+      - ALFANNAN_MODE=enterprise
+      - NODE_ROLE=edge
+      - NODE_ID=edge-1
+      - CONTROLLER_URL=http://alfannan:9000
+    depends_on:
+      alfannan:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
+  elasticsearch_data:
+  prometheus_data:
+  grafana_data:
+  alfannan_data:
+  alfannan_reports:
+  scanner1_data:
+  alfannan_ssl:
+  alfannan_ssl_data:
+
+networks:
+  alfannan:
+    driver: bridge

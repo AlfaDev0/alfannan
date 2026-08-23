@@ -1,0 +1,39 @@
+id: qaher-directory-listing
+info:
+  name: "Directory Listing Enabled"
+  description: >
+    Detects enabled directory listing on web servers, which exposes directory
+    contents and may reveal sensitive files and version information to
+    attackers.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://owasp.org/www-community/attacks/Forced_browsing"
+  tags:
+    - misconfiguration
+    - directory-listing
+    - information-disclosure
+    - low
+  metadata:
+    cwe: CWE-548
+    cvss: "3.3"
+    affected: "All web servers"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/images/"
+      - "{{BaseURL}}/css/"
+      - "{{BaseURL}}/js/"
+      - "{{BaseURL}}/uploads/"
+      - "{{BaseURL}}/assets/"
+    matchers:
+      - type: word
+        words:
+          - "Index of /"
+          - "<title>Index of"
+          - "[To Parent Directory]"
+          - "Parent Directory"
+        part: body
+        condition: or
+      - type: status
+        status:
+          - 200

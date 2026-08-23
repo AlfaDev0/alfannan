@@ -1,0 +1,39 @@
+id: qaher-weak-ssl-ciphers
+info:
+  name: "Weak SSL Ciphers"
+  description: >
+    Detects servers that accept weak SSL/TLS ciphers including RC4, 3DES,
+    CBC-mode ciphers, and EXPORT-grade ciphers which enable man-in-the-middle
+    attacks and decryption.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://www.ssllabs.com/ssltest/"
+  tags:
+    - ssl
+    - tls
+    - weak-ciphers
+    - crypto
+    - low
+  metadata:
+    cwe: CWE-327
+    cvss: "5.0"
+    affected: "Any TLS-enabled server"
+network:
+  - host:
+      - "{{Host}}:443"
+    tls: true
+    inputs:
+      - data: ""
+    read: 2048
+    matchers:
+      - type: word
+        words:
+          - "TLS_RSA"
+          - "TLS_RSA_EXPORT"
+          - "TLS_DH_anon"
+          - "TLS_ECDH_anon"
+          - "RC4"
+          - "DES"
+          - "3DES"
+          - "CBC"
+        condition: or

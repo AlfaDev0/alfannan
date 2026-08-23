@@ -1,0 +1,129 @@
+# ======================================================
+# API Enumeration - REST API Endpoint & Parameter Wordlist
+# Description: REST endpoints, Swagger/OpenAPI, Actuator, API keys, versioned paths, params, HTTP methods
+# Count: 110 payloads
+# Usage: qaher -target URL -payload payloads/api_enum.txt -type api_enum
+# Author: Qaher (قاهر) - Al-Wahsh-Lab | Palestine
+# ======================================================
+# Format: endpoint|type|method|severity
+
+# ========== REST Endpoints (30) ==========
+/api/v1/users|rest|GET|high
+/api/v2/users|rest|GET|high
+/api/v1/admin|rest|GET|critical
+/api/v2/admin|rest|GET|critical
+/api/v1/user|rest|GET|high
+/api/v1/profile|rest|GET|high
+/api/v1/settings|rest|GET|medium
+/api/v1/config|rest|GET|critical
+/api/v1/database|rest|GET|critical
+/api/v1/logs|rest|GET|high
+/api/v1/debug|rest|GET|critical
+/api/v1/backup|rest|GET|critical
+/api/v1/dump|rest|GET|critical
+/api/v1/export|rest|GET|high
+/api/v1/import|rest|POST|high
+/api/v1/upload|rest|POST|high
+/api/v1/download|rest|GET|high
+/api/v1/search|rest|GET|medium
+/api/v1/query|rest|GET|high
+/api/v1/graphql|rest|POST|critical
+/api/internal|rest|GET|critical
+/internal/api|rest|GET|critical
+/api/private|rest|GET|critical
+/private/api|rest|GET|critical
+/api/health|rest|GET|low
+/api/status|rest|GET|low
+/api/metrics|rest|GET|medium
+/api/info|rest|GET|medium
+/api/env|rest|GET|critical
+/api/trace|rest|GET|high
+
+# ========== Swagger/OpenAPI (10) ==========
+/swagger.json|swagger|GET|critical
+/swagger/v1/swagger.json|swagger|GET|critical
+/swagger/ui/index.html|swagger|GET|high
+/swagger-resources|swagger|GET|high
+/api/docs|swagger|GET|critical
+/api/swagger|swagger|GET|critical
+/v2/api-docs|swagger|GET|critical
+/v3/api-docs|swagger|GET|critical
+/openapi.json|swagger|GET|critical
+/api/openapi.json|swagger|GET|critical
+
+# ========== Actuator (5) ==========
+/actuator|actuator|GET|high
+/actuator/health|actuator|GET|low
+/actuator/info|actuator|GET|medium
+/actuator/env|actuator|GET|critical
+/actuator/beans|actuator|GET|high
+
+# ========== Common API Keys / Auth Headers (5) ==========
+API-Key|api_key|header|medium
+X-API-Key|api_key|header|medium
+X-API-Token|api_key|header|medium
+X-Auth-Token|api_key|header|medium
+Authorization: Bearer|api_key|header|medium
+
+# ========== Versioned Endpoints (20) ==========
+/v1/|versioned|GET|medium
+/v2/|versioned|GET|medium
+/v3/|versioned|GET|medium
+/v1/users|versioned|GET|high
+/v2/users|versioned|GET|high
+/v1/admin|versioned|GET|critical
+/v2/admin|versioned|GET|critical
+/v1.0/|versioned|GET|medium
+/v1.1/|versioned|GET|medium
+/v1.2/|versioned|GET|medium
+/v1/users/admin|versioned|GET|critical
+/v1/users/1|versioned|GET|high
+/v1/users/me|versioned|GET|high
+/v1/accounts|versioned|GET|high
+/v1/orders|versioned|GET|medium
+/v1/transactions|versioned|GET|high
+/v1/payments|versioned|GET|high
+/v1/invoices|versioned|GET|high
+/v1/products|versioned|GET|low
+/v1/categories|versioned|GET|low
+
+# ========== Parameter Fuzzing (10) ==========
+?limit=1000|param_fuzz|limit|high
+?offset=0|param_fuzz|offset|high
+?page=1|param_fuzz|page|medium
+?filter=admin|param_fuzz|filter|high
+?sort=id|param_fuzz|sort|medium
+?order=asc|param_fuzz|order|medium
+?search=*|param_fuzz|search|high
+?debug=true|param_fuzz|debug|critical
+?test=true|param_fuzz|test|high
+?admin=true|param_fuzz|admin|critical
+
+# ========== HTTP Methods on Endpoints (10) ==========
+OPTIONS /api/v1/users|http_method|options|medium
+PUT /api/v1/users/1|http_method|put|high
+PATCH /api/v1/users/1|http_method|patch|high
+DELETE /api/v1/users/1|http_method|delete|critical
+PUT /api/v1/admin/role|http_method|put_admin|critical
+PATCH /api/v1/admin/config|http_method|patch_config|critical
+OPTIONS /api/v1/admin|http_method|options_admin|high
+PUT /api/v1/profile|http_method|put_profile|high
+DELETE /api/v1/logs|http_method|delete_logs|high
+PATCH /api/v1/settings|http_method|patch_settings|high
+
+# ========== Additional (15) ==========
+/cgi-bin/|cgi|GET|high
+/cgi-bin/php|cgi|GET|high
+/console|console|GET|critical
+/.env|dotenv|GET|critical
+/.git/config|git|GET|critical
+/.git/HEAD|git|GET|critical
+/server-status|server|GET|medium
+/server-info|server|GET|medium
+/phpinfo.php|phpinfo|GET|critical
+/info.php|phpinfo|GET|critical
+/test.php|phpinfo|GET|medium
+/admin/|admin|GET|critical
+/administrator/|admin|GET|critical
+/manager/|admin|GET|critical
+/backup/|backup|GET|critical

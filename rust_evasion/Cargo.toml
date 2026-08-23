@@ -1,0 +1,21 @@
+[package]
+name = "rust_evasion"
+version = "0.1.0"
+edition = "2021"
+description = "Rust CGO evasion module for Alfannan framework"
+
+[lib]
+name = "rust_evasion"
+crate-type = ["cdylib", "staticlib"]
+
+[dependencies]
+aes = "0.8"
+cipher = "0.4"
+rand = "0.8"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

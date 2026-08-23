@@ -1,0 +1,26 @@
+id: qaher-swift-cscf-check
+name: SWIFT CSCF Basic Security Check
+description: Checks for exposed SWIFT interfaces and weak security controls
+author: Ahmed Ayman Fikry
+severity: high
+category: banking
+tags:
+  - swift
+  - banking
+  - cscf
+metadata:
+  framework: SWIFT CSCF
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/sag/"
+      - "{{BaseURL}}/sib/"
+      - "{{BaseURL}}/SWIFT/"
+      - "{{BaseURL}}:443/sag/"
+    matchers:
+      - type: word
+        words:
+          - "SWIFT"
+          - "sag"
+          - "Login"
+        condition: or

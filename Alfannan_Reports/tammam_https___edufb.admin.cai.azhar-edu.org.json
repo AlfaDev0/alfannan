@@ -1,0 +1,1460 @@
+{
+  "tool": "Alfannan",
+  "version": "1.0",
+  "author": "Ahmed Ayman",
+  "team": "Al-Wahsh-Lab",
+  "target": "https://edufb.admin.cai.azhar-edu.org",
+  "generated": "2026-06-11T06:43:02Z",
+  "duration": "2m54s",
+  "ports": [
+    21,
+    53,
+    80,
+    110,
+    135,
+    139,
+    143,
+    443,
+    445,
+    465,
+    993,
+    995,
+    3306,
+    8443
+  ],
+  "subdomains": [
+    "api.edufb.admin.cai.azhar-edu.org",
+    "ftp.edufb.admin.cai.azhar-edu.org",
+    "www.edufb.admin.cai.azhar-edu.org",
+    "admin.edufb.admin.cai.azhar-edu.org",
+    "mail.edufb.admin.cai.azhar-edu.org",
+    "statement.edufb.admin.cai.azhar-edu.org",
+    "partner.edufb.admin.cai.azhar-edu.org",
+    "vendor.edufb.admin.cai.azhar-edu.org",
+    "safe.edufb.admin.cai.azhar-edu.org",
+    "supplier.edufb.admin.cai.azhar-edu.org",
+    "recruit.edufb.admin.cai.azhar-edu.org",
+    "data.edufb.admin.cai.azhar-edu.org",
+    "db.edufb.admin.cai.azhar-edu.org",
+    "payment.edufb.admin.cai.azhar-edu.org",
+    "database.edufb.admin.cai.azhar-edu.org",
+    "gateway.edufb.admin.cai.azhar-edu.org",
+    "mysql.edufb.admin.cai.azhar-edu.org",
+    "banking.edufb.admin.cai.azhar-edu.org",
+    "online.edufb.admin.cai.azhar-edu.org",
+    "redis.edufb.admin.cai.azhar-edu.org",
+    "learn.edufb.admin.cai.azhar-edu.org",
+    "training.edufb.admin.cai.azhar-edu.org",
+    "academy.edufb.admin.cai.azhar-edu.org",
+    "class.edufb.admin.cai.azhar-edu.org",
+    "course.edufb.admin.cai.azhar-edu.org",
+    "quiz.edufb.admin.cai.azhar-edu.org",
+    "exam.edufb.admin.cai.azhar-edu.org",
+    "grade.edufb.admin.cai.azhar-edu.org",
+    "library.edufb.admin.cai.azhar-edu.org",
+    "book.edufb.admin.cai.azhar-edu.org",
+    "research.edufb.admin.cai.azhar-edu.org",
+    "resource.edufb.admin.cai.azhar-edu.org",
+    "paper.edufb.admin.cai.azhar-edu.org",
+    "news.edufb.admin.cai.azhar-edu.org",
+    "press.edufb.admin.cai.azhar-edu.org",
+    "event.edufb.admin.cai.azhar-edu.org",
+    "feedback.edufb.admin.cai.azhar-edu.org",
+    "survey.edufb.admin.cai.azhar-edu.org",
+    "faq.edufb.admin.cai.azhar-edu.org",
+    "knowledge.edufb.admin.cai.azhar-edu.org",
+    "kb.edufb.admin.cai.azhar-edu.org",
+    "tutorial.edufb.admin.cai.azhar-edu.org",
+    "guide.edufb.admin.cai.azhar-edu.org",
+    "manual.edufb.admin.cai.azhar-edu.org",
+    "spec.edufb.admin.cai.azhar-edu.org",
+    "whitepaper.edufb.admin.cai.azhar-edu.org",
+    "catalog.edufb.admin.cai.azhar-edu.org",
+    "price.edufb.admin.cai.azhar-edu.org",
+    "quote.edufb.admin.cai.azhar-edu.org",
+    "order.edufb.admin.cai.azhar-edu.org",
+    "contract.edufb.admin.cai.azhar-edu.org",
+    "purchase.edufb.admin.cai.azhar-edu.org",
+    "procurement.edufb.admin.cai.azhar-edu.org",
+    "rfp.edufb.admin.cai.azhar-edu.org",
+    "auction.edufb.admin.cai.azhar-edu.org",
+    "bid.edufb.admin.cai.azhar-edu.org",
+    "distributor.edufb.admin.cai.azhar-edu.org",
+    "reseller.edufb.admin.cai.azhar-edu.org",
+    "wholesale.edufb.admin.cai.azhar-edu.org",
+    "retail.edufb.admin.cai.azhar-edu.org",
+    "dealer.edufb.admin.cai.azhar-edu.org",
+    "franchise.edufb.admin.cai.azhar-edu.org",
+    "license.edufb.admin.cai.azhar-edu.org",
+    "royalty.edufb.admin.cai.azhar-edu.org",
+    "referral.edufb.admin.cai.azhar-edu.org",
+    "affiliate.edufb.admin.cai.azhar-edu.org",
+    "loyalty.edufb.admin.cai.azhar-edu.org",
+    "rewards.edufb.admin.cai.azhar-edu.org",
+    "points.edufb.admin.cai.azhar-edu.org",
+    "coupon.edufb.admin.cai.azhar-edu.org",
+    "promo.edufb.admin.cai.azhar-edu.org",
+    "discount.edufb.admin.cai.azhar-edu.org",
+    "sale.edufb.admin.cai.azhar-edu.org",
+    "gift.edufb.admin.cai.azhar-edu.org",
+    "voucher.edufb.admin.cai.azhar-edu.org",
+    "client.edufb.admin.cai.azhar-edu.org",
+    "management.edufb.admin.cai.azhar-edu.org",
+    "adminpanel.edufb.admin.cai.azhar-edu.org",
+    "admincp.edufb.admin.cai.azhar-edu.org",
+    "backoffice.edufb.admin.cai.azhar-edu.org",
+    "core.edufb.admin.cai.azhar-edu.org",
+    "corebanking.edufb.admin.cai.azhar-edu.org",
+    "mis.edufb.admin.cai.azhar-edu.org",
+    "crm.edufb.admin.cai.azhar-edu.org",
+    "erp.edufb.admin.cai.azhar-edu.org",
+    "kms.edufb.admin.cai.azhar-edu.org",
+    "gateway.edufb.admin.cai.azhar-edu.org",
+    "internal.edufb.admin.cai.azhar-edu.org",
+    "user.edufb.admin.cai.azhar-edu.org",
+    "account.edufb.admin.cai.azhar-edu.org",
+    "profile.edufb.admin.cai.azhar-edu.org",
+    "hris.edufb.admin.cai.azhar-edu.org",
+    "manager.edufb.admin.cai.azhar-edu.org",
+    "jobs.edufb.admin.cai.azhar-edu.org",
+    "talent.edufb.admin.cai.azhar-edu.org",
+    "people.edufb.admin.cai.azhar-edu.org",
+    "team.edufb.admin.cai.azhar-edu.org",
+    "hrm.edufb.admin.cai.azhar-edu.org",
+    "cto.edufb.admin.cai.azhar-edu.org",
+    "checkout.edufb.admin.cai.azhar-edu.org",
+    "lms.edufb.admin.cai.azhar-edu.org",
+    "paymentgateway.edufb.admin.cai.azhar-edu.org",
+    "wiki.edufb.admin.cai.azhar-edu.org",
+    "investor.edufb.admin.cai.azhar-edu.org",
+    "compliance.edufb.admin.cai.azhar-edu.org",
+    "aml.edufb.admin.cai.azhar-edu.org",
+    "checkout.edufb.admin.cai.azhar-edu.org",
+    "kyc.edufb.admin.cai.azhar-edu.org",
+    "media.edufb.admin.cai.azhar-edu.org",
+    "fraud.edufb.admin.cai.azhar-edu.org",
+    "audit.edufb.admin.cai.azhar-edu.org",
+    "risk.edufb.admin.cai.azhar-edu.org",
+    "download.edufb.admin.cai.azhar-edu.org",
+    "static.edufb.admin.cai.azhar-edu.org",
+    "director.edufb.admin.cai.azhar-edu.org",
+    "ceo.edufb.admin.cai.azhar-edu.org",
+    "executive.edufb.admin.cai.azhar-edu.org",
+    "jenkins.edufb.admin.cai.azhar-edu.org",
+    "jira.edufb.admin.cai.azhar-edu.org",
+    "orders.edufb.admin.cai.azhar-edu.org",
+    "confluence.edufb.admin.cai.azhar-edu.org",
+    "sso.edufb.admin.cai.azhar-edu.org",
+    "auth.edufb.admin.cai.azhar-edu.org",
+    "tracking.edufb.admin.cai.azhar-edu.org",
+    "exchange.edufb.admin.cai.azhar-edu.org",
+    "webdisk.edufb.admin.cai.azhar-edu.org",
+    "mail2.edufb.admin.cai.azhar-edu.org",
+    "career.edufb.admin.cai.azhar-edu.org",
+    "staff.edufb.admin.cai.azhar-edu.org",
+    "task.edufb.admin.cai.azhar-edu.org",
+    "customer.edufb.admin.cai.azhar-edu.org",
+    "monitor.edufb.admin.cai.azhar-edu.org",
+    "employee.edufb.admin.cai.azhar-edu.org",
+    "corp.edufb.admin.cai.azhar-edu.org",
+    "hr.edufb.admin.cai.azhar-edu.org",
+    "intranet.edufb.admin.cai.azhar-edu.org",
+    "dashboard.edufb.admin.cai.azhar-edu.org",
+    "chat.edufb.admin.cai.azhar-edu.org",
+    "docs.edufb.admin.cai.azhar-edu.org",
+    "help.edufb.admin.cai.azhar-edu.org",
+    "graphql.edufb.admin.cai.azhar-edu.org",
+    "redoc.edufb.admin.cai.azhar-edu.org",
+    "statuspage.edufb.admin.cai.azhar-edu.org",
+    "security.edufb.admin.cai.azhar-edu.org",
+    "shop.edufb.admin.cai.azhar-edu.org",
+    "cfo.edufb.admin.cai.azhar-edu.org",
+    "privacy.edufb.admin.cai.azhar-edu.org",
+    "git.edufb.admin.cai.azhar-edu.org",
+    "terms.edufb.admin.cai.azhar-edu.org",
+    "openbanking.edufb.admin.cai.azhar-edu.org",
+    "fintech.edufb.admin.cai.azhar-edu.org",
+    "sandbox.edufb.admin.cai.azhar-edu.org",
+    "developer.edufb.admin.cai.azhar-edu.org",
+    "swagger.edufb.admin.cai.azhar-edu.org",
+    "project.edufb.admin.cai.azhar-edu.org",
+    "owa.edufb.admin.cai.azhar-edu.org",
+    "kyb.edufb.admin.cai.azhar-edu.org",
+    "time.edufb.admin.cai.azhar-edu.org",
+    "legal.edufb.admin.cai.azhar-edu.org",
+    "auth2.edufb.admin.cai.azhar-edu.org",
+    "otp.edufb.admin.cai.azhar-edu.org",
+    "policy.edufb.admin.cai.azhar-edu.org",
+    "transaction.edufb.admin.cai.azhar-edu.org",
+    "prepaid.edufb.admin.cai.azhar-edu.org",
+    "transfer.edufb.admin.cai.azhar-edu.org",
+    "wire.edufb.admin.cai.azhar-edu.org",
+    "salary.edufb.admin.cai.azhar-edu.org",
+    "payroll.edufb.admin.cai.azhar-edu.org",
+    "swift.edufb.admin.cai.azhar-edu.org",
+    "iban.edufb.admin.cai.azhar-edu.org",
+    "card.edufb.admin.cai.azhar-edu.org",
+    "credit.edufb.admin.cai.azhar-edu.org",
+    "debit.edufb.admin.cai.azhar-edu.org",
+    "video.edufb.admin.cai.azhar-edu.org",
+    "discuss.edufb.admin.cai.azhar-edu.org",
+    "tv.edufb.admin.cai.azhar-edu.org",
+    "stream.edufb.admin.cai.azhar-edu.org",
+    "live.edufb.admin.cai.azhar-edu.org",
+    "rss.edufb.admin.cai.azhar-edu.org",
+    "social.edufb.admin.cai.azhar-edu.org",
+    "community.edufb.admin.cai.azhar-edu.org",
+    "feed.edufb.admin.cai.azhar-edu.org",
+    "calendar.edufb.admin.cai.azhar-edu.org",
+    "onedrive.edufb.admin.cai.azhar-edu.org",
+    "meet.edufb.admin.cai.azhar-edu.org",
+    "livechat.edufb.admin.cai.azhar-edu.org",
+    "helpdesk.edufb.admin.cai.azhar-edu.org",
+    "ticket.edufb.admin.cai.azhar-edu.org",
+    "sharepoint.edufb.admin.cai.azhar-edu.org",
+    "workday.edufb.admin.cai.azhar-edu.org",
+    "ns4.edufb.admin.cai.azhar-edu.org",
+    "mobile.edufb.admin.cai.azhar-edu.org",
+    "ns2.edufb.admin.cai.azhar-edu.org",
+    "ns3.edufb.admin.cai.azhar-edu.org",
+    "dns.edufb.admin.cai.azhar-edu.org",
+    "cloud.edufb.admin.cai.azhar-edu.org",
+    "server.edufb.admin.cai.azhar-edu.org",
+    "staging.edufb.admin.cai.azhar-edu.org",
+    "host.edufb.admin.cai.azhar-edu.org",
+    "hosting.edufb.admin.cai.azhar-edu.org",
+    "analytics.edufb.admin.cai.azhar-edu.org",
+    "sql.edufb.admin.cai.azhar-edu.org",
+    "m.edufb.admin.cai.azhar-edu.org",
+    "support.edufb.admin.cai.azhar-edu.org",
+    "grafana.edufb.admin.cai.azhar-edu.org",
+    "mortgage.edufb.admin.cai.azhar-edu.org",
+    "creditcard.edufb.admin.cai.azhar-edu.org",
+    "dev.edufb.admin.cai.azhar-edu.org",
+    "whm.edufb.admin.cai.azhar-edu.org",
+    "test.edufb.admin.cai.azhar-edu.org",
+    "autodiscover.edufb.admin.cai.azhar-edu.org",
+    "store.edufb.admin.cai.azhar-edu.org",
+    "status.edufb.admin.cai.azhar-edu.org",
+    "cdn.edufb.admin.cai.azhar-edu.org",
+    "bank.edufb.admin.cai.azhar-edu.org",
+    "secure.edufb.admin.cai.azhar-edu.org",
+    "verify.edufb.admin.cai.azhar-edu.org",
+    "cart.edufb.admin.cai.azhar-edu.org",
+    "backup.edufb.admin.cai.azhar-edu.org",
+    "kibana.edufb.admin.cai.azhar-edu.org",
+    "notification.edufb.admin.cai.azhar-edu.org",
+    "ns1.edufb.admin.cai.azhar-edu.org",
+    "trust.edufb.admin.cai.azhar-edu.org",
+    "2fa.edufb.admin.cai.azhar-edu.org",
+    "cpanel.edufb.admin.cai.azhar-edu.org",
+    "blog.edufb.admin.cai.azhar-edu.org",
+    "portal.edufb.admin.cai.azhar-edu.org",
+    "forum.edufb.admin.cai.azhar-edu.org",
+    "virtual.edufb.admin.cai.azhar-edu.org",
+    "loan.edufb.admin.cai.azhar-edu.org",
+    "pay.edufb.admin.cai.azhar-edu.org",
+    "ebank.edufb.admin.cai.azhar-edu.org",
+    "sms.edufb.admin.cai.azhar-edu.org",
+    "todo.edufb.admin.cai.azhar-edu.org",
+    "assets.edufb.admin.cai.azhar-edu.org",
+    "elastic.edufb.admin.cai.azhar-edu.org",
+    "uploads.edufb.admin.cai.azhar-edu.org",
+    "img.edufb.admin.cai.azhar-edu.org",
+    "images.edufb.admin.cai.azhar-edu.org",
+    "css.edufb.admin.cai.azhar-edu.org",
+    "app.edufb.admin.cai.azhar-edu.org",
+    "login.edufb.admin.cai.azhar-edu.org",
+    "webmail.edufb.admin.cai.azhar-edu.org"
+  ],
+  "waf": [],
+  "technology": [
+    {
+      "name": "IIS",
+      "certainty": 70
+    }
+  ],
+  "vulnerabilities": [],
+  "risk_score": 85,
+  "risk_level": "Critical",
+  "extra": {
+    "account_takeover": null,
+    "active_directory": null,
+    "ad_exploitation": null,
+    "api_endpoints": [
+      {
+        "url": "https://edufb.admin.cai.azhar-edu.org/?wsdl",
+        "type": "WSDL",
+        "found": true,
+        "content": "pe html\u003e\r\n\u003chtml lang=\"en\"\u003e\r\n  \u003chead\u003e\r\n    \u003cmeta charset=\"UTF"
+      }
+    ],
+    "api_security": null,
+    "auth_login": null,
+    "backup": null,
+    "banking_security": null,
+    "business_logic": null,
+    "cache_deception": null,
+    "cache_poison": null,
+    "cache_poison_deep": null,
+    "cdn": {
+      "domain": "edufb.admin.cai.azhar-edu.org",
+      "origin_found": false
+    },
+    "clickjacking": null,
+    "cloud": null,
+    "cloud_advanced": null,
+    "cmd_inject": null,
+    "cms": [
+      {
+        "name": "Ruby on Rails",
+        "url": "https://edufb.admin.cai.azhar-edu.org",
+        "files": [
+          "/assets/"
+        ]
+      }
+    ],
+    "compliance": {
+      "requirements": [
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "1.2.1",
+          "title": "Network Segmentation",
+          "description": "Restrict inbound/outbound traffic to cardholder data",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "2.2.2",
+          "title": "Configuration Standards",
+          "description": "Disable insecure services and protocols",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "4.2.1",
+          "title": "Encryption of Cardholder Data",
+          "description": "Strong cryptography for transmission",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "6.2.1",
+          "title": "Vulnerability Management",
+          "description": "Address critical vulns within 30 days",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[critical] map[IIS:[map[cvss:10 id:CVE-1999-0233 summary:IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd file",
+            "[critical] []"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "6.4.1",
+          "title": "Public-Facing Web Protection",
+          "description": "Protect public web apps from attacks",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[high] []",
+            "[critical] []"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "7.2.1",
+          "title": "Access Control",
+          "description": "Restrict access to cardholder data",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []",
+            "[medium] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "8.3.1",
+          "title": "Authentication",
+          "description": "Multi-factor authentication for remote access",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[high] []",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "10.2.1",
+          "title": "Audit Logs",
+          "description": "Implement audit logging for all access",
+          "status": "compliant",
+          "severity": "high"
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "11.3.1",
+          "title": "Penetration Testing",
+          "description": "Test segmentation controls every 6 months",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |"
+          ]
+        },
+        {
+          "framework": "PCI-DSS v4.0",
+          "control_id": "12.3.1",
+          "title": "Security Awareness",
+          "description": "Train personnel in security awareness",
+          "status": "non_compliant",
+          "severity": "medium",
+          "findings": [
+            "[medium] \u0026{edufb.admin.cai.azhar-edu.org \u003cnil\u003e \u003cnil\u003e \u003cnil\u003e 25 [Missing or invalid SPF record Missing DMARC record DKIM not config"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(1)",
+          "title": "Security Management",
+          "description": "Risk analysis and management",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[critical] map[IIS:[map[cvss:10 id:CVE-1999-0233 summary:IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd file",
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(4)",
+          "title": "Access Control",
+          "description": "Implement access authorization",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[medium] []",
+            "[high] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(5)",
+          "title": "Security Awareness",
+          "description": "Security training for workforce",
+          "status": "non_compliant",
+          "severity": "medium",
+          "findings": [
+            "[medium] \u0026{edufb.admin.cai.azhar-edu.org \u003cnil\u003e \u003cnil\u003e \u003cnil\u003e 25 [Missing or invalid SPF record Missing DMARC record DKIM not config"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.308(a)(6)",
+          "title": "Contingency Planning",
+          "description": "Data backup and disaster recovery",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(a)(1)",
+          "title": "Access Control",
+          "description": "Unique user identification",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(b)",
+          "title": "Audit Controls",
+          "description": "Record and examine access activity",
+          "status": "compliant",
+          "severity": "high"
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(c)(1)",
+          "title": "Integrity Controls",
+          "description": "Protect ePHI from improper alteration",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[critical] []",
+            "[high] []",
+            "[critical] []"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(d)",
+          "title": "Person/Entity Authentication",
+          "description": "Verify identity before access",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "HIPAA Security Rule",
+          "control_id": "164.312(e)(1)",
+          "title": "Transmission Security",
+          "description": "Encrypt ePHI in transit",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.1",
+          "title": "Information Security Policy",
+          "description": "Define and maintain security policy",
+          "status": "non_compliant",
+          "severity": "medium",
+          "findings": [
+            "[medium] \u0026{https://edufb.admin.cai.azhar-edu.org/ 0 [{https://edufb.admin.cai.azhar-edu.org/ Strict-Transport-Security false  hig"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.14",
+          "title": "Information Transfer",
+          "description": "Protect information in transit",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.15",
+          "title": "Access Control",
+          "description": "Control access to information",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []",
+            "[high] []",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.17",
+          "title": "Authentication",
+          "description": "Strong authentication methods",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.20",
+          "title": "Supplier Relationships",
+          "description": "Monitor supplier access",
+          "status": "non_compliant",
+          "severity": "medium",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.5.33",
+          "title": "Protection of Records",
+          "description": "Protect records from loss or damage",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.7.10",
+          "title": "Capacity Management",
+          "description": "Monitor system capacity",
+          "status": "unknown",
+          "severity": "low"
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.7.14",
+          "title": "Secure Development",
+          "description": "Secure coding and testing",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []",
+            "[critical] []"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.7.27",
+          "title": "Vulnerability Management",
+          "description": "Timely patching of vulnerabilities",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[critical] map[IIS:[map[cvss:10 id:CVE-1999-0233 summary:IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd file"
+          ]
+        },
+        {
+          "framework": "ISO 27001:2022",
+          "control_id": "A.7.30",
+          "title": "Penetration Testing",
+          "description": "Regular security testing",
+          "status": "unknown",
+          "severity": "high"
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "AC-2",
+          "title": "Account Management",
+          "description": "Manage information system accounts",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "AC-3",
+          "title": "Access Enforcement",
+          "description": "Enforce approved authorizations",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "AC-6",
+          "title": "Least Privilege",
+          "description": "Employ least privilege principle",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "AC-17",
+          "title": "Remote Access",
+          "description": "Control remote access sessions",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "AU-2",
+          "title": "Audit Events",
+          "description": "Identify auditable events",
+          "status": "compliant",
+          "severity": "medium"
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "CM-6",
+          "title": "Configuration Settings",
+          "description": "Configure security settings",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[medium] \u0026{https://edufb.admin.cai.azhar-edu.org/ 0 [{https://edufb.admin.cai.azhar-edu.org/ Strict-Transport-Security false  hig",
+            "[medium] []",
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "CP-9",
+          "title": "System Backup",
+          "description": "Backup user-level information",
+          "status": "non_compliant",
+          "severity": "medium",
+          "findings": [
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "IA-2",
+          "title": "Identification/Auth",
+          "description": "Identify and authenticate users",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "RA-5",
+          "title": "Vulnerability Scanning",
+          "description": "Scan for vulnerabilities",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[critical] map[IIS:[map[cvss:10 id:CVE-1999-0233 summary:IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd file"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "SC-8",
+          "title": "Transmission Confidentiality",
+          "description": "Protect transmitted information",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "SC-13",
+          "title": "Cryptographic Protection",
+          "description": "Use FIPS-validated cryptography",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "SC-28",
+          "title": "Protection at Rest",
+          "description": "Protect stored information",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[critical] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "SI-3",
+          "title": "Malicious Code Protection",
+          "description": "Detect and block malicious code",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[critical] []"
+          ]
+        },
+        {
+          "framework": "NIST SP 800-53",
+          "control_id": "SI-10",
+          "title": "Information Input Validation",
+          "description": "Validate input to prevent injection",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[critical] []",
+            "[critical] []",
+            "[high] []",
+            "[critical] []",
+            "[critical] []",
+            "[high] []",
+            "[high] []",
+            "[high] []",
+            "[critical] []",
+            "[critical] []",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "1.1",
+          "title": "SWIFT Environment Protection",
+          "description": "Restrict logical access to SWIFT environment",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "1.2",
+          "title": "Operating System Security",
+          "description": "Harden underlying OS",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[medium] \u0026{209.159.157.15 443 true false 2026-07-14T09:22:40Z R12 server.smartgate-egypt.com [server.smartgate-egypt.com] TLS 1.3",
+            "[critical] map[IIS:[map[cvss:10 id:CVE-1999-0233 summary:IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd file"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "1.3",
+          "title": "Virtualization Security",
+          "description": "Secure virtualized SWIFT components",
+          "status": "unknown",
+          "severity": "high"
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "1.4",
+          "title": "Network Segmentation",
+          "description": "Segregate SWIFT from corporate network",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] [{209.159.157.15 21 FTP 220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |",
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "2.1",
+          "title": "Internal Access Control",
+          "description": "Control internal access to SWIFT systems",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "2.2",
+          "title": "Privileged Accounts",
+          "description": "Manage privileged accounts securely",
+          "status": "compliant",
+          "severity": "high"
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "2.3",
+          "title": "Authentication",
+          "description": "Strong authentication for SWIFT access",
+          "status": "non_compliant",
+          "severity": "critical",
+          "findings": [
+            "[high] []",
+            "[medium] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "2.4",
+          "title": "Session Management",
+          "description": "Secure session handling",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[medium] []",
+            "[high] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "3.1",
+          "title": "Incident Detection",
+          "description": "Detect anomalous activity",
+          "status": "non_compliant",
+          "severity": "high",
+          "findings": [
+            "[medium] []"
+          ]
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "3.2",
+          "title": "Logging and Monitoring",
+          "description": "Comprehensive audit logging",
+          "status": "unknown",
+          "severity": "high"
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "4.1",
+          "title": "Change Management",
+          "description": "Controlled change management process",
+          "status": "unknown",
+          "severity": "medium"
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "4.2",
+          "title": "Physical Security",
+          "description": "Secure physical access to SWIFT infrastructure",
+          "status": "unknown",
+          "severity": "medium"
+        },
+        {
+          "framework": "SWIFT CSP",
+          "control_id": "5.1",
+          "title": "Penetration Testing",
+          "description": "Annual penetration testing of SWIFT environment",
+          "status": "unknown",
+          "severity": "critical"
+        }
+      ],
+      "summary": {
+        "pci_dss": {
+          "total": 10,
+          "passed": 1,
+          "failed": 9,
+          "compliance_pct": 10
+        },
+        "hipaa": {
+          "total": 9,
+          "passed": 1,
+          "failed": 8,
+          "compliance_pct": 11.11111111111111
+        },
+        "iso27001": {
+          "total": 10,
+          "passed": 0,
+          "failed": 8,
+          "compliance_pct": 0
+        },
+        "nist": {
+          "total": 14,
+          "passed": 1,
+          "failed": 13,
+          "compliance_pct": 7.142857142857142
+        },
+        "swift": {
+          "total": 13,
+          "passed": 1,
+          "failed": 7,
+          "compliance_pct": 7.6923076923076925
+        },
+        "overall_compliance": 7.142857142857142,
+        "risk_level": "critical"
+      }
+    },
+    "container_advanced": null,
+    "cookies": null,
+    "cors": null,
+    "crlf": null,
+    "crossdomain": null,
+    "csp": null,
+    "csrf": null,
+    "cves": {
+      "IIS": [
+        {
+          "cvss": 10,
+          "id": "CVE-1999-0233",
+          "summary": "IIS 1.0 allows users to execute arbitrary commands using .bat or .cmd files.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0233"
+        },
+        {
+          "cvss": 7.5,
+          "id": "CVE-1999-0253",
+          "summary": "IIS 3.0 with the iis-fix hotfix installed allows remote intruders to read source code for ASP programs by using a %2e instead of a . (dot) in the URL.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0253"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0281",
+          "summary": "Denial of service in IIS using long URLs.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0281"
+        },
+        {
+          "cvss": 6.4,
+          "id": "CVE-1999-0191",
+          "summary": "IIS newdsn.exe CGI script allows remote users to overwrite files.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0191"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0278",
+          "summary": "In IIS, remote attackers can obtain source code for ASP files by appending \"::$DATA\" to the URL.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0278"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0448",
+          "summary": "IIS 4.0 and Apache log HTTP request methods, regardless of how long they are, allowing a remote attacker to hide the URL they really request.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0448"
+        },
+        {
+          "cvss": 10,
+          "id": "CVE-1999-0561",
+          "summary": "IIS has the #exec function enabled for Server Side Include (SSI) files.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0561"
+        },
+        {
+          "cvss": 10,
+          "id": "CVE-1999-1376",
+          "summary": "Buffer overflow in fpcount.exe in IIS 4.0 with FrontPage Server Extensions allows remote attackers to execute arbitrary commands.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1376"
+        },
+        {
+          "cvss": 2.1,
+          "id": "CVE-1999-1538",
+          "summary": "When IIS 2 or 3 is upgraded to IIS 4, ism.dll is inadvertently left in /scripts/iisadmin, which does not restrict access to the local machine and allows an unauthorized user to gain access to sensitive server information, including the Administrator's password.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1538"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-1544",
+          "summary": "Buffer overflow in FTP server in Microsoft IIS 3.0 and 4.0 allows local and sometimes remote attackers to cause a denial of service via a long NLST (ls) command.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1544"
+        },
+        {
+          "cvss": 7.8,
+          "id": "CVE-1999-0449",
+          "summary": "The ExAir sample site in IIS 4 allows remote attackers to cause a denial of service (CPU consumption) via a direct request to the (1) advsearch.asp, (2) query.asp, or (3) search.asp scripts.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0449"
+        },
+        {
+          "cvss": 7.5,
+          "id": "CVE-1999-0450",
+          "summary": "In IIS, an attacker could determine a real path using a request for a non-existent URL that would be interpreted by Perl (perl.exe).",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0450"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0348",
+          "summary": "IIS ASP caching problem releases sensitive information when two virtual servers share the same physical directory.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0348"
+        },
+        {
+          "cvss": 7.5,
+          "id": "CVE-1999-0349",
+          "summary": "A buffer overflow in the FTP list (ls) command in IIS allows remote attackers to conduct a denial of service and, in some cases, execute arbitrary commands.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0349"
+        },
+        {
+          "cvss": 7.2,
+          "id": "CVE-1999-0360",
+          "summary": "MS Site Server 2.0 with IIS 4 can allow users to upload content, including ASP, to the target web site, thus allowing them to execute commands remotely.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0360"
+        },
+        {
+          "cvss": 10,
+          "id": "CVE-1999-0407",
+          "summary": "By default, IIS 4.0 has a virtual directory /IISADMPWD which contains files that can be used as proxies for brute force password attacks, or to identify valid users on the system.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0407"
+        },
+        {
+          "cvss": 7.5,
+          "id": "CVE-1999-0412",
+          "summary": "In IIS and other web servers, an attacker can attack commands as SYSTEM if the server is running as SYSTEM and loading an ISAPI extension.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0412"
+        },
+        {
+          "cvss": 7.5,
+          "id": "CVE-1999-1397",
+          "summary": "Index Server 2.0 on IIS 4.0 stores physical path information in the ContentIndex\\Catalogs subkey of the AllowedPaths registry key, whose permissions allows local and remote users to obtain the physical paths of directories that are being indexed.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1397"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0736",
+          "summary": "The showcode.asp sample file in IIS and Site Server allows remote attackers to read arbitrary files.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0736"
+        },
+        {
+          "cvss": 5,
+          "id": "CVE-1999-0737",
+          "summary": "The viewcode.asp sample file in IIS and Site Server allows remote attackers to read arbitrary files.",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0737"
+        }
+      ]
+    },
+    "cvss": null,
+    "databases": null,
+    "db_exploit": null,
+    "deserialize": null,
+    "dirs": [
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/config.php"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/.htaccess"
+      },
+      {
+        "size": 70,
+        "status": 200,
+        "title": "",
+        "url": "https://edufb.admin.cai.azhar-edu.org/robots.txt"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/.git/config"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/wp-config.php"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/.env"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/config.json"
+      },
+      {
+        "size": 522,
+        "status": 200,
+        "title": "",
+        "url": "https://edufb.admin.cai.azhar-edu.org/index.html"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/.htpasswd"
+      },
+      {
+        "size": 1233,
+        "status": 403,
+        "title": "403 - forbidden: access is denied.",
+        "url": "https://edufb.admin.cai.azhar-edu.org/assets"
+      }
+    ],
+    "dns_rebind": null,
+    "email": {
+      "domain": "edufb.admin.cai.azhar-edu.org",
+      "score": 25,
+      "issues": [
+        "Missing or invalid SPF record",
+        "Missing DMARC record",
+        "DKIM not configured or invalid"
+      ]
+    },
+    "enterprise_auth": null,
+    "file_upload": null,
+    "git_leak": null,
+    "graphql": null,
+    "graphql_advanced": null,
+    "grpc": null,
+    "host_header": [
+      {
+        "url": "https://edufb.admin.cai.azhar-edu.org",
+        "host": "evil.com",
+        "vulnerable": true,
+        "evidence": "Host value reflected in redirect: https://evil.com/login.php"
+      }
+    ],
+    "hpp": null,
+    "http2_attacks": null,
+    "http_methods": null,
+    "httproxy": null,
+    "idor": null,
+    "js": [],
+    "js_analysis": null,
+    "jsonp": null,
+    "jwt": null,
+    "jwt_advanced": null,
+    "ldap": null,
+    "log4j": null,
+    "memory_corruption": null,
+    "nosql": null,
+    "nuclei": null,
+    "oauth": null,
+    "oauth_advanced": null,
+    "oauth_deep": null,
+    "ognl": null,
+    "open_redirect": null,
+    "openapi": null,
+    "pass_the_hash": null,
+    "post_exploit": null,
+    "prototype_pollution": null,
+    "race": null,
+    "ratelimit": null,
+    "s3": null,
+    "saml": null,
+    "second_order": null,
+    "security_headers": {
+      "url": "https://edufb.admin.cai.azhar-edu.org/",
+      "score": 0,
+      "results": [
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Strict-Transport-Security",
+          "present": false,
+          "severity": "high",
+          "issue": "Missing HSTS header"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Content-Security-Policy",
+          "present": false,
+          "severity": "high",
+          "issue": "Missing CSP header"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-Frame-Options",
+          "present": false,
+          "severity": "high",
+          "issue": "Missing X-Frame-Options (clickjacking)"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-Content-Type-Options",
+          "present": false,
+          "severity": "high",
+          "issue": "Missing X-Content-Type-Options"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-XSS-Protection",
+          "present": false,
+          "severity": "medium",
+          "issue": "Missing X-XSS-Protection"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Referrer-Policy",
+          "present": false,
+          "severity": "medium",
+          "issue": "Missing Referrer-Policy"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Permissions-Policy",
+          "present": false,
+          "severity": "medium",
+          "issue": "Missing Permissions-Policy"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Cache-Control",
+          "present": false,
+          "severity": "medium",
+          "issue": "Missing Cache-Control (caching allowed)"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Pragma",
+          "present": false,
+          "severity": "low",
+          "issue": "Missing Pragma header"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Set-Cookie",
+          "present": false,
+          "severity": "medium",
+          "issue": "Cookies may lack Secure/HttpOnly flags"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-Powered-By",
+          "present": true,
+          "value": "ASP.NET",
+          "severity": "low",
+          "issue": "Information disclosure: X-Powered-By: ASP.NET"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "Server",
+          "present": true,
+          "value": "Microsoft-IIS/10.0",
+          "severity": "low",
+          "issue": "Information disclosure: Server: Microsoft-IIS/10.0"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-AspNet-Version",
+          "present": false,
+          "severity": "low",
+          "issue": "ASP.NET version disclosure"
+        },
+        {
+          "url": "https://edufb.admin.cai.azhar-edu.org/",
+          "header": "X-AspNetMvc-Version",
+          "present": false,
+          "severity": "low",
+          "issue": "ASP.NET MVC version disclosure"
+        }
+      ],
+      "grade": "F"
+    },
+    "securitytrails": null,
+    "services": [
+      {
+        "host": "209.159.157.15",
+        "port": 21,
+        "service": "FTP",
+        "banner": "220 Microsoft FTP Service | 214-The following commands are recognized (* ==\u003e's unimplemented). |",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 53,
+        "service": "DNS",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 110,
+        "service": "POP3",
+        "banner": "+OK Welcome to MailEnable POP3 Server |",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 143,
+        "service": "IMAP",
+        "banner": "* OK IMAP4rev1 server ready at 06/11/26 09:41:36 |",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 445,
+        "service": "SMB",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 465,
+        "service": "SMTPS",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 993,
+        "service": "IMAPS",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 995,
+        "service": "POP3S",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 1433,
+        "service": "MSSQL",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 3306,
+        "service": "MySQL",
+        "banner": "J�jHost '154.182.225.118' is not allowed to connect to this MariaDB server",
+        "open": true,
+        "auth": "Check credentials",
+        "details": "MariaDB"
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 3389,
+        "service": "RDP",
+        "open": true
+      },
+      {
+        "host": "209.159.157.15",
+        "port": 8443,
+        "service": "HTTPS-Alt",
+        "open": true
+      }
+    ],
+    "shodan": null,
+    "smuggling": null,
+    "ssi": null,
+    "ssl": {
+      "host": "209.159.157.15",
+      "port": 443,
+      "valid": true,
+      "expired": false,
+      "expiry_date": "2026-07-14T09:22:40Z",
+      "issuer": "R12",
+      "subject": "server.smartgate-egypt.com",
+      "dns_names": [
+        "server.smartgate-egypt.com"
+      ],
+      "version": "TLS 1.3",
+      "self_signed": false,
+      "wildcard": false,
+      "protocols": [
+        "TLSv1.3"
+      ]
+    },
+    "ssrf": null,
+    "ssti": null,
+    "takeovers": null,
+    "virustotal": null,
+    "waf_bypass": null,
+    "webdav": null,
+    "websocket": null,
+    "whois": {
+      "domain": "edufb.admin.cai.azhar-edu.org",
+      "cidr": "209.159.0.0/16",
+      "ip": "209.159.157.15"
+    },
+    "xpath": null,
+    "xxe": null,
+    "zone_transfer": {
+      "domain": "edufb.admin.cai.azhar-edu.org",
+      "success": false,
+      "vulnerable": false
+    }
+  }
+}

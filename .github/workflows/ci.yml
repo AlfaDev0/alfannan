@@ -1,0 +1,138 @@
+name: CI Pipeline
+on:
+  push:
+    branches: [main, develop, 'release/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  GO_VERSION: '1.26'
+
+jobs:
+  lint:
+    name: Lint & Format Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - name: Install dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc libc6-dev
+          cd cmodules && gcc -c -o synscan.o synscan.c -Wall -Wno-unused-function -Wno-unused-variable -O2 && ar rcs libsynscan.a synscan.o
+      - name: Tidy modules
+        run: go mod tidy && go mod verify
+      - name: golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          args: --timeout=5m --skip-dirs=rust_evasion
+      - name: Go vet (all packages)
+        run: go vet ./core/... ./cmd/... ./exploit/... ./scanner/... ./report/... ./ml/... ./evasion/... ./database/... ./framework/... ./c2/... ./pipeline/... ./plugins/...
+      - name: Check formatting
+        run: |
+          gofmt_files=$(gofmt -l .)
+          if [ -n "$gofmt_files" ]; then
+            echo "Unformatted files: $gofmt_files"
+            exit 1
+          fi
+
+  build:
+    name: Build
+    needs: [lint]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - name: Install deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc libc6-dev
+          cd cmodules && gcc -c -o synscan.o synscan.c -Wall -Wno-unused-function -Wno-unused-variable -O2 && ar rcs libsynscan.a synscan.o
+      - name: Build
+        run: go build -ldflags="-s -w" -o bin/alfannan-${{ matrix.arch }} .
+      - name: Build enterprise
+        run: go build -tags enterprise -ldflags="-s -w" -o bin/alfannan-enterprise-${{ matrix.arch }} .
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: alfannan-${{ matrix.arch }}
+          path: bin/alfannan-${{ matrix.arch }}
+
+  agent-build:
+    name: Build C2 Agent
+    needs: [lint]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [linux, darwin]
+        arch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - name: Build agent (${{ matrix.os }}/${{ matrix.arch }})
+        run: GOOS=${{ matrix.os }} GOARCH=${{ matrix.arch }} go build -ldflags="-s -w" -o bin/qaher-agent-${{ matrix.os }}-${{ matrix.arch }} ./c2/agent/
+      - name: Upload agent artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qaher-agent-${{ matrix.os }}-${{ matrix.arch }}
+          path: bin/qaher-agent-${{ matrix.os }}-${{ matrix.arch }}
+
+  test:
+    name: Test
+    needs: [lint]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - name: Install deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc libc6-dev
+          cd cmodules && gcc -c -o synscan.o synscan.c -Wall -Wno-unused-function -Wno-unused-variable -O2 && ar rcs libsynscan.a synscan.o
+      - name: Run tests (excluding CGo-dependent rust_evasion)
+        run: go test $(go list ./... | grep -v /rust_evasion) -v -count=1 -timeout 180s -coverprofile=coverage.out
+      - name: Display coverage
+        run: go tool cover -func=coverage.out | tail -10
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.out
+
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ env.GO_VERSION }}
+      - name: govulncheck
+        uses: golang/govulncheck-action@v1
+        with:
+          go-version-input: ${{ env.GO_VERSION }}
+      - name: TruffleHog (secrets)
+        uses: trufflesecurity/trufflehog@v3
+        with:
+          extra_args: --results=verified,unknown
+
+  docker:
+    name: Docker Build
+    needs: [build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t alfannan/enterprise:ci -f deploy/Dockerfile .
+      - name: Test image
+        run: docker run --rm alfannan/enterprise:ci --help

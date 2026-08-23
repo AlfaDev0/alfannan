@@ -1,0 +1,31 @@
+id: qaher-tls-1-0-1-1
+info:
+  name: "TLS 1.0/1.1 Detection"
+  description: >
+    Detects servers that still support deprecated TLS 1.0 or TLS 1.1
+    protocols. These protocols are considered insecure due to weaknesses
+    including POODLE, BEAST, and CRIME attacks.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://datatracker.ietf.org/doc/draft-ietf-tls-oldversions-deprecate/"
+  tags:
+    - tls
+    - ssl
+    - deprecated
+    - misconfiguration
+    - low
+  metadata:
+    cwe: CWE-326
+    cvss: "5.0"
+    affected: "Any TLS-enabled server"
+network:
+  - host:
+      - "{{Host}}:443"
+    inputs:
+      - data: "{{hex 16030100500100004c0303589f4d1a3b9e5f7c2a6d8b0e4f1c3a7b6d9e2f8c0a1b3c5d7e9f0a2b4c6d8e0a1b3c5d7e9f0a2b4c6d8e0a1b3c5d7e9f0a2b4c6d8e0a1b3c5d7e9f0a2b4c6d8e}}"
+    read: 2048
+    matchers:
+      - type: word
+        words:
+          - "\\x16\\x03\\x01"
+          - "\\x16\\x03\\x02"

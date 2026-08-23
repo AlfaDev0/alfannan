@@ -1,0 +1,101 @@
+syntax = "proto3";
+package alfannan;
+
+option go_package = "alfannan/proto";
+
+service DistributedNode {
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+  rpc AssignTask(TaskRequest) returns (TaskResponse);
+  rpc ReportResult(ResultRequest) returns (ResultResponse);
+  rpc StreamLogs(LogRequest) returns (stream LogEntry);
+  rpc SyncState(StateRequest) returns (StateResponse);
+  rpc ExecuteCommand(CommandRequest) returns (CommandResponse);
+}
+
+message HeartbeatRequest {
+  string node_id = 1;
+  string node_role = 2;
+  double cpu_usage = 3;
+  double memory_usage = 4;
+  int32 active_tasks = 5;
+  int64 uptime_seconds = 6;
+  map<string, string> metadata = 7;
+}
+
+message HeartbeatResponse {
+  bool acknowledged = 1;
+  string leader_id = 2;
+  int32 pending_tasks = 3;
+  string config_version = 4;
+}
+
+message TaskRequest {
+  string task_id = 1;
+  string task_type = 2;
+  bytes payload = 3;
+  int32 priority = 4;
+  int32 timeout_seconds = 5;
+  map<string, string> parameters = 6;
+}
+
+message TaskResponse {
+  bool accepted = 1;
+  string task_id = 2;
+  string status = 3;
+  string message = 4;
+}
+
+message ResultRequest {
+  string task_id = 1;
+  string node_id = 2;
+  string status = 3;
+  bytes data = 4;
+  string error = 5;
+  double duration_ms = 6;
+}
+
+message ResultResponse {
+  bool acknowledged = 1;
+}
+
+message LogRequest {
+  string node_id = 1;
+  string task_id = 2;
+  string level = 3;
+  int32 since_seconds = 4;
+}
+
+message LogEntry {
+  string node_id = 1;
+  string task_id = 2;
+  string level = 3;
+  string message = 4;
+  double timestamp = 5;
+  map<string, string> fields = 6;
+}
+
+message StateRequest {
+  string node_id = 1;
+  string state_type = 2;
+}
+
+message StateResponse {
+  bytes state_data = 1;
+  int64 timestamp = 2;
+  string version = 3;
+}
+
+message CommandRequest {
+  string node_id = 1;
+  string command = 2;
+  repeated string args = 3;
+  int32 timeout_seconds = 4;
+  bytes stdin = 5;
+}
+
+message CommandResponse {
+  int32 exit_code = 1;
+  bytes stdout = 2;
+  bytes stderr = 3;
+  double duration_ms = 4;
+}

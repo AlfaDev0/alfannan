@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Qaher (قاهر)
+Comment=إطار عمل متكامل لاختبار الاختراق البنكي والمؤسسي
+Exec=/home/kali/سطح المكتب/الفنان /Alfannan/alfannan --desktop
+Icon=/home/kali/سطح المكتب/الفنان /Alfannan/alfannan
+Terminal=true
+Type=Application
+Categories=Security;Network;
+StartupNotify=true

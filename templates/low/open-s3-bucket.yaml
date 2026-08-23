@@ -1,0 +1,37 @@
+id: qaher-open-s3-bucket
+info:
+  name: "Open S3 Bucket Check"
+  description: >
+    Checks if an AWS S3 bucket is publicly accessible and allows listing
+    of objects. Public buckets can leak sensitive data including customer
+    information, credentials, and internal documents.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+  tags:
+    - s3
+    - aws
+    - bucket
+    - misconfiguration
+    - cloud
+    - low
+  metadata:
+    cwe: CWE-200
+    cvss: "5.0"
+    affected: "Amazon S3 Buckets"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    matchers:
+      - type: word
+        words:
+          - "ListBucketResult"
+          - "Contents"
+          - "<Key>"
+          - "<BucketName>"
+        part: body
+        condition: or
+      - type: status
+        status:
+          - 200

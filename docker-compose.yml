@@ -1,0 +1,57 @@
+# ─── Alfannan - Simple Beginner Deployment ─────────────────────────
+# استخدم هذا الملف لنشر ألفنان بسهولة مع قاعدة البيانات و Ollama
+# Usage: docker compose up -d
+# Then open: http://localhost:8080
+
+version: "3.9"
+
+services:
+  # ─── Alfannan Web UI ─────────────────────────────────────
+  alfannan:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:8080"        # Web UI (Dashboard / Beginner Wizard)
+    environment:
+      - ALFANNAN_MODE=beginner
+      - DB_PATH=/data/alfannan.db
+      - OUTPUT_DIR=/reports
+      - ENABLE_ML=true
+      - OLLAMA_URL=http://ollama:11434
+    volumes:
+      - alfannan_data:/data
+      - alfannan_reports:/reports
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ─── Ollama (Local LLM for ML features) ────────────────
+  # اتركه يعمل في الخلفية لتوليد الحمولات وتحليل WAF
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+volumes:
+  alfannan_data:
+  alfannan_reports:
+  ollama_data:

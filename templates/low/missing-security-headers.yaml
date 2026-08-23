@@ -1,0 +1,50 @@
+id: qaher-missing-security-headers
+info:
+  name: "Missing Security Headers"
+  description: >
+    Checks for missing HTTP security headers including HSTS, Content-Security-
+    Policy, X-Frame-Options, X-Content-Type-Options, and Referrer-Policy
+    which expose web applications to various client-side attacks.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://owasp.org/www-project-secure-headers/"
+  tags:
+    - misconfiguration
+    - security-headers
+    - hsts
+    - csp
+    - x-frame-options
+    - low
+  metadata:
+    cwe: CWE-1021
+    cvss: "3.7"
+    affected: "All web applications"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    matchers:
+      - type: word
+        part: headers
+        words:
+          - "Strict-Transport-Security"
+          - "Content-Security-Policy"
+          - "X-Frame-Options"
+          - "X-Content-Type-Options"
+          - "Referrer-Policy"
+        condition: or
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: headers
+        words:
+          - "Strict-Transport-Security"
+          - "Content-Security-Policy"
+          - "X-Frame-Options"
+          - "X-Content-Type-Options"
+          - "Referrer-Policy"
+        negative: true
+        condition: or

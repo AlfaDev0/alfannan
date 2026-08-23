@@ -1,0 +1,38 @@
+id: qaher-exposed-git-config
+info:
+  name: "Exposed .git/config"
+  description: >
+    Detects exposed Git repository configuration files (.git/config) that
+    leak repository structure, remote origins, and potentially embedded
+    credentials and access tokens.
+  severity: low
+  author: "Qaher (قاهر)"
+  reference: "https://owasp.org/www-community/attacks/Forced_browsing"
+  tags:
+    - git
+    - exposure
+    - information-disclosure
+    - source-code
+    - low
+  metadata:
+    cwe: CWE-540
+    cvss: "4.3"
+    affected: "Web applications with exposed .git directories"
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/config"
+      - "{{BaseURL}}/.git/HEAD"
+      - "{{BaseURL}}/.gitignore"
+    matchers:
+      - type: word
+        words:
+          - "[core]"
+          - "repositoryformatversion"
+          - "ref: refs/heads/"
+          - "ref: refs/heads/master"
+        part: body
+        condition: or
+      - type: status
+        status:
+          - 200

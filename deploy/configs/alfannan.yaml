@@ -1,0 +1,180 @@
+# Alfannan Enterprise Configuration
+# Format: YAML (supports env var substitution with ${VAR} syntax)
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  tls:
+    enabled: true
+    cert_file: "${TLS_CERT:-}"
+    key_file: "${TLS_KEY:-}"
+  cors:
+    enabled: true
+    origins: ["*"]
+  rate_limit: 1000
+
+database:
+  driver: "${DB_DRIVER:-sqlite3}"
+  host: "${DB_HOST:-}"
+  port: "${DB_PORT:-}"
+  user: "${DB_USER:-}"
+  password: "${DB_PASSWORD:-}"
+  name: "${DB_NAME:-alfannan}"
+  ssl_mode: "disable"
+  max_connections: 100
+  elasticsearch:
+    hosts: ["${ES_HOSTS:-}"]
+    index_prefix: "alfannan-"
+
+cache:
+  driver: "${CACHE_DRIVER:-memory}"
+  host: "${REDIS_HOST:-}"
+  port: "${REDIS_PORT:-6379}"
+  password: ""
+
+auth:
+  jwt_secret: "${JWT_SECRET:-change-me}"
+  jwt_expiry: "24h"
+  providers:
+    ldap:
+      enabled: false
+      url: "${LDAP_URL:-}"
+      base_dn: "${LDAP_BASE_DN:-}"
+      bind_dn: "${LDAP_BIND_DN:-}"
+      bind_password: "${LDAP_BIND_PASSWORD:-}"
+    saml:
+      enabled: false
+      metadata_url: "${SAML_METADATA_URL:-}"
+    oauth:
+      enabled: true
+      providers: ["github", "google", "microsoft"]
+    oidc:
+      enabled: false
+      issuer_url: "${OIDC_ISSUER_URL:-}"
+      client_id: "${OIDC_CLIENT_ID:-}"
+      client_secret: "${OIDC_CLIENT_SECRET:-}"
+
+rbac:
+  default_role: "viewer"
+  super_admin_role: "super_admin"
+  permissions:
+    - "scan.*"
+    - "scan.basic"
+    - "scan.deep"
+    - "ad.*"
+    - "cloud.*"
+    - "banking.*"
+    - "c2.*"
+    - "report.*"
+    - "admin.*"
+    - "admin.users"
+    - "admin.rbac"
+    - "admin.audit"
+    - "admin.compliance"
+
+enterprise:
+  multi_tenant: true
+  teams_enabled: true
+  audit_log:
+    enabled: true
+    max_events: 100000
+    retention_days: 90
+  compliance:
+    enabled: true
+    frameworks:
+      - pci_dss
+      - iso_27001
+      - hipaa
+      - soc2
+      - nist_800_53
+      - gdpr
+      - owasp_top_10
+
+siem:
+  forwarders:
+    splunk:
+      enabled: false
+      host: "${SIEM_SPLUNK_HOST:-}"
+      token: "${SIEM_SPLUNK_TOKEN:-}"
+      hec_endpoint: "/services/collector/event"
+    elasticsearch:
+      enabled: false
+      urls: ["${SIEM_ELASTICSEARCH_URL:-}"]
+    syslog:
+      enabled: false
+      host: "${SIEM_SYSLOG_HOST:-}"
+      port: 514
+      protocol: "udp"
+    sumologic:
+      enabled: false
+      url: "${SIEM_SUMOLOGIC_URL:-}"
+    datadog:
+      enabled: false
+      api_key: "${SIEM_DATADOG_API_KEY:-}"
+      site: "datadoghq.com"
+    qradar:
+      enabled: false
+      host: "${SIEM_QRADAR_HOST:-}"
+      token: "${SIEM_QRADAR_TOKEN:-}"
+
+ha:
+  enabled: true
+  raft:
+    bind_addr: "0.0.0.0:9200"
+    advertise_addr: ""
+    snapshot_interval: "60s"
+    heartbeat_timeout: "500ms"
+    election_timeout: "1500ms"
+  peers: "${CLUSTER_NODES:-}"
+
+distributed:
+  enabled: true
+  node_id: "${NODE_ID:-controller-1}"
+  node_role: "${NODE_ROLE:-controller}"
+  controller_url: "${CONTROLLER_URL:-}"
+  heartbeat_interval: "10s"
+  task_timeout: "300s"
+
+modules:
+  banking:
+    swift: true
+    iso8583: true
+    atm: true
+    hsm: true
+    pci_pin: true
+    psd2: true
+    basel: true
+    fraud: true
+    sap: true
+    oracle: true
+  enterprise:
+    container: true
+    mobile: true
+    push: true
+    cicd: true
+    waf_evasion: true
+
+ml:
+  fraud_detection:
+    enabled: true
+    models:
+      - isolation_forest
+      - random_forest
+      - xgboost
+    training_interval: "24h"
+    min_records: 1000
+    anomaly_threshold: 0.7
+
+push:
+  firebase:
+    credentials_file: "${FIREBASE_CREDENTIALS_PATH:-}"
+  apns:
+    key_file: "${APNS_KEY_PATH:-}"
+    key_id: "${APNS_KEY_ID:-}"
+    team_id: "${APNS_TEAM_ID:-}"
+
+logging:
+  level: "${LOG_LEVEL:-info}"
+  format: "json"
+  output: "stdout"
+  file: "/var/log/alfannan/alfannan.log"

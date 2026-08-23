@@ -1,0 +1,7 @@
+bin/
+tammam
+*.db
+Tammam_Reports/
+**/__pycache__/
+.DS_Store
+.git/

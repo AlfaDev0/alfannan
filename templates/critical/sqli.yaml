@@ -1,0 +1,29 @@
+id: qaher-sqli-error-based
+name: SQL Injection (Error Based)
+description: Detects error-based SQL injection vulnerabilities
+author: Ahmed Ayman Fikry
+severity: critical
+category: web
+tags:
+  - sqli
+  - injection
+metadata:
+  cwe: CWE-89
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?id=1'"
+      - "{{BaseURL}}?id=1"
+      - "{{BaseURL}}?id=1%20UNION%20SELECT%201,2,3--"
+    matchers:
+      - type: regex
+        regex:
+          - "SQL syntax.*MySQL"
+          - "Warning.*mysql_"
+          - "PostgreSQL.*ERROR"
+          - "Warning.*pg_"
+          - "Unclosed quotation mark"
+          - "OLE DB.*SQL Server"
+          - "Driver.*SQL Server"
+          - "SQLite.*Error"
+          - "ORA-[0-9]{5}"

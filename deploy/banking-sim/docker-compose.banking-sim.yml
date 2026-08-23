@@ -1,0 +1,341 @@
+version: "3.9"
+
+name: alfannan-banking-sim
+
+services:
+  # ─── Oracle Database (Core Banking) ───────────────────────────────
+  oracle:
+    image: gvenzl/oracle-free:23-slim
+    hostname: oracle-sim
+    container_name: alfannan-sim-oracle
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: AlfannanSim2024
+      APP_USER: alfannan
+      APP_USER_PASSWORD: AlfannanTest123
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./oracle-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "sqlplus", "-L", "system/AlfannanSim2024@//localhost:1521/FREE"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+  # ─── SAP NetWeaver AS ABAP Simulator ────────────────────────────
+  sap:
+    image: ghcr.io/sap-samples/sap-netweaver-as-abap:751
+    hostname: sap-sim
+    container_name: alfannan-sim-sap
+    ports:
+      - "3200:3200"
+      - "3300:3300"
+      - "8000:8000"
+      - "44300:44300"
+      - "50000:50000"
+    environment:
+      SAP_SID: A4H
+      SAP_SYSTEM_NUMBER: "00"
+      SAP_MASTER_PASSWORD: AlfannanSim2024
+    volumes:
+      - sap-data:/usr/sap
+    healthcheck:
+      test: ["CMD", "sapcontrol", "-nr", "00", "-function", "GetProcessList"]
+      interval: 60s
+      timeout: 30s
+      retries: 5
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+  # ─── ISO 8583 Switch Simulator ──────────────────────────────────
+  iso8583-switch:
+    image: localhost/iso8583-sim:latest
+    build:
+      context: ./iso8583-switch
+      dockerfile: Dockerfile
+    hostname: iso8583-sim
+    container_name: alfannan-sim-iso8583
+    ports:
+      - "8583:8583"
+      - "8584:8584"
+    environment:
+      SIM_MODE: vulnerable
+      VENDOR: generic
+      LOG_LEVEL: debug
+    volumes:
+      - iso8583-logs:/var/log/alfannan
+    networks:
+      - banking-sim
+
+  # ─── ATM Simulator (NDC/DDC Protocol) ───────────────────────────
+  atm-sim:
+    image: localhost/atm-sim:latest
+    build:
+      context: ./atm-sim
+      dockerfile: Dockerfile
+    hostname: atm-sim
+    container_name: alfannan-sim-atm
+    ports:
+      - "5500:5500"
+      - "5501:5501"
+      - "5510:5510"
+    environment:
+      ATM_MODEL: dn-series
+      ATM_PROTOCOL: ndc
+      ATM_FIRMWARE: "7.5"
+      VULNERABLE: "true"
+    volumes:
+      - atm-logs:/var/log/alfannan
+    networks:
+      - banking-sim
+
+  # ─── HSM Simulator ──────────────────────────────────────────────
+  hsm-sim:
+    image: localhost/hsm-sim:latest
+    build:
+      context: ./hsm-sim
+      dockerfile: Dockerfile
+    hostname: hsm-sim
+    container_name: alfannan-sim-hsm
+    ports:
+      - "1500:1500"
+      - "1792:1792"
+      - "3001:3001"
+    environment:
+      HSM_PROTOCOL: thales
+      HSM_FIPS: "140-2-L3"
+      ALLOW_WEAK_KEYS: "true"
+    volumes:
+      - hsm-keys:/opt/hsm/keys
+    networks:
+      - banking-sim
+
+  # ─── Online Banking Web App ─────────────────────────────────────
+  online-banking:
+    image: localhost/olb-sim:latest
+    build:
+      context: ./online-banking
+      dockerfile: Dockerfile
+    hostname: olb-sim
+    container_name: alfannan-sim-olb
+    ports:
+      - "8080:8080"
+      - "8443:8443"
+    environment:
+      DB_HOST: oracle
+      DB_PORT: 1521
+      DB_SID: FREE
+      DB_USER: BANKING_APP
+      DB_PASSWORD: BankingApp123
+      JWT_SECRET: weak-jwt-secret-12345
+      ENABLE_MFA: "false"
+      VULN_MODE: all
+    depends_on:
+      oracle:
+        condition: service_healthy
+    volumes:
+      - olb-logs:/var/log/alfannan
+    networks:
+      - banking-sim
+
+  # ─── Mobile Banking API Backend ────────────────────────────────
+  mobile-banking-api:
+    image: localhost/mobile-api-sim:latest
+    build:
+      context: ./mobile-api
+      dockerfile: Dockerfile
+    hostname: mobile-api-sim
+    container_name: alfannan-sim-mobile-api
+    ports:
+      - "9090:9090"
+      - "9091:9091"
+    environment:
+      API_MODE: vulnerable
+      OIDC_ISSUER: http://online-banking:8080/auth
+      JWT_SECRET: weak-jwt-secret-12345
+      MONGO_URI: mongodb://mongo:27017/banking
+    depends_on:
+      - mongo
+    volumes:
+      - mobile-api-logs:/var/log/alfannan
+    networks:
+      - banking-sim
+
+  # ─── Payment Gateway Simulator ─────────────────────────────────
+  payment-gateway:
+    image: localhost/payment-sim:latest
+    build:
+      context: ./payment-gateway
+      dockerfile: Dockerfile
+    hostname: payment-sim
+    container_name: alfannan-sim-payment
+    ports:
+      - "9443:9443"
+    environment:
+      GATEWAY_MODE: vulnerable
+      MERCHANT_ID: SIM_MERCHANT_001
+      API_KEY: SIM_API_KEY_PLACEHOLDER_NOT_A_REAL_KEY
+      WEBHOOK_SECRET: SIM_WEBHOOK_SECRET_PLACEHOLDER
+    volumes:
+      - payment-logs:/var/log/alfannan
+    networks:
+      - banking-sim
+
+  # ─── MongoDB (Mobile API Storage) ─────────────────────────────
+  mongo:
+    image: mongo:7
+    hostname: mongo-sim
+    container_name: alfannan-sim-mongo
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: MongoSim2024
+      MONGO_INITDB_DATABASE: banking
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+  # ─── LDAP/AD Simulator ────────────────────────────────────────
+  ldap-sim:
+    image: osixia/openldap:latest
+    hostname: ldap-sim
+    container_name: alfannan-sim-ldap
+    ports:
+      - "389:389"
+      - "636:636"
+    environment:
+      LDAP_ORGANISATION: AlFannan Bank
+      LDAP_DOMAIN: alfannan-bank.local
+      LDAP_ADMIN_PASSWORD: AdminSim2024
+      LDAP_TLS_VERIFY_CLIENT: never
+    volumes:
+      - ldap-data:/var/lib/ldap
+      - ./ldap-init:/container/service/slapd/assets/config/bootstrap/ldif/custom
+    networks:
+      - banking-sim
+
+  # ─── SWIFT SAG/SIB Simulator ──────────────────────────────────
+  swift-sim:
+    image: localhost/swift-sim:latest
+    build:
+      context: ./swift-sim
+      dockerfile: Dockerfile
+    hostname: swift-sim
+    container_name: alfannan-sim-swift
+    ports:
+      - "14001:14001"
+      - "14002:14002"
+    environment:
+      SWIFT_BIC: ALFABANKXXXX
+      SWIFT_LT_ADDRESS: 192.168.1.100
+      SWIFT_MODE: vulnerable
+    volumes:
+      - swift-logs:/var/log/alfannan
+      - swift-messages:/opt/swift/messages
+    networks:
+      - banking-sim
+
+  # ─── Elasticsearch + Kibana (SIEM/SOC) ─────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.14.0
+    hostname: es-sim
+    container_name: alfannan-sim-es
+    ports:
+      - "9200:9200"
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms1g -Xmx1g
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.14.0
+    hostname: kibana-sim
+    container_name: alfannan-sim-kibana
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+  # ─── Alfannan Scanner Node ─────────────────────────────────────
+  scanner:
+    image: alfannan:latest
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    hostname: alfannan-sim-scanner
+    container_name: alfannan-sim-scanner
+    ports:
+      - "50051:50051"
+    environment:
+      ALFANNAN_MODE: distributed
+      ALFANNAN_MASTER: "false"
+      REDIS_URL: redis://redis:6379/0
+      TARGET_ORACLE: oracle:1521
+      TARGET_SAP: sap:3200
+      TARGET_ISO8583: iso8583-switch:8583
+      TARGET_ATM: atm-sim:5500
+      TARGET_HSM: hsm-sim:1500
+      PROXY: ""
+    depends_on:
+      - oracle
+      - sap
+      - iso8583-switch
+      - atm-sim
+      - hsm-sim
+    volumes:
+      - ./results:/opt/alfannan/results
+    networks:
+      - banking-sim
+
+  # ─── Redis (Distributed Coordination) ──────────────────────────
+  redis:
+    image: redis:7-alpine
+    hostname: redis-sim
+    container_name: alfannan-sim-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - banking-sim
+    profiles: ["full"]
+
+networks:
+  banking-sim:
+    name: alfannan-banking-network
+    driver: bridge
+
+volumes:
+  oracle-data:
+  sap-data:
+  iso8583-logs:
+  atm-logs:
+  hsm-keys:
+  olb-logs:
+  mobile-api-logs:
+  payment-logs:
+  mongo-data:
+  ldap-data:
+  swift-logs:
+  swift-messages:
+  es-data:
+  redis-data:
